@@ -4,7 +4,7 @@ import NoteList from './components/NotesList'
 import { nanoid } from 'nanoid';
 
 function App() {
-  const [count, setCount] = useState([
+  const [ data, setData] = useState([
     {
       Id: nanoid(),
       text: "This is my first note",
@@ -12,9 +12,14 @@ function App() {
     }
   ])
 
+  const addNote = (text) => {
+    console.log(text);
+  }
+
   return (
     <div className='container'>
-      <NoteList notes={count}/>
+      {/* a component with a prop being passed */}
+      <NoteList notes={data} handleAddNote={addNote}/>
     </div>
   )
 }

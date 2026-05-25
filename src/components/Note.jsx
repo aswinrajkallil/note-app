@@ -1,6 +1,8 @@
 import React from "react";
 import {MdDeleteForever} from 'react-icons/md';
 
+
+// Destructuring the props
 const Note =( { id, text, date } ) =>{
     return(
         <div className="note">
