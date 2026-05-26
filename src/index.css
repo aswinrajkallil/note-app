@@ -1,48 +1,125 @@
 body {
 	margin: 0;
-	font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI',
-		'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', 'Fira Sans',
-		'Droid Sans', 'Helvetica Neue', sans-serif;
+	font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+	background-color: #f5f5f5;
 	-webkit-font-smoothing: antialiased;
 	-moz-osx-font-smoothing: grayscale;
 }
 
-code {
-	font-family: source-code-pro, Menlo, Monaco, Consolas,
-		'Courier New', monospace;
+/* Container */
+
+.container {
+	max-width: 1100px;
+	margin: auto;
+	padding: 20px;
+	min-height: 100vh;
 }
+
+/* Header */
 
 .header {
 	display: flex;
 	align-items: center;
 	justify-content: space-between;
+	margin-bottom: 25px;
 }
 
- .dark-mode {
-	background-color: black;
+.header h1 {
+	font-size: 3rem;
+	font-weight: 700;
+	color: #222;
+	letter-spacing: 1px;
+	margin: 0;
 }
 
- .dark-mode h1 {
+/* Toggle Button */
+
+.toggle-btn {
+	background: linear-gradient(135deg, #6c63ff, #8b85ff);
 	color: white;
-} 
+	border: none;
+	padding: 10px 18px;
+	border-radius: 25px;
+	font-size: 0.9rem;
+	font-weight: 600;
+	cursor: pointer;
+	transition: all 0.3s ease;
+	box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+}
 
- .container {
-	max-width: 960px;
-	margin-right: auto;
-	margin-left: auto;
-	padding-right: 15px;
-	padding-left: 15px;
-	min-height: 100vh;
-} 
+.toggle-btn:hover {
+	transform: translateY(-2px);
+	opacity: 0.9;
+}
+
+/* Dark Mode */
+
+.dark-mode {
+	background-color: #121212;
+}
+
+.dark-mode .container {
+	background-color: #121212;
+}
+
+.dark-mode h1 {
+	color: white;
+}
+
+/* Search */
+
+.search {
+	display: flex;
+	align-items: center;
+	background-color: #d0cdcd;
+	border-radius: 12px;
+	padding: 10px 15px;
+	margin-bottom: 25px;
+	box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+}
+
+.search input {
+	border: none;
+	background-color: transparent;
+	width: 100%;
+	font-size: 1rem;
+	margin-left: 10px;
+}
+
+.search input:focus {
+	outline: none;
+}
+
+/* Notes Grid */
 
 .notes-list {
 	display: grid;
-	grid-gap: 1rem;
-	grid-template-columns: repeat(
-		auto-fill,
-		minmax(250px, 1fr)
-	);
+	grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+	gap: 1.2rem;
 }
+
+/* Note Card */
+
+.note {
+	background-color: #fff89a;
+	border-radius: 16px;
+	padding: 1rem;
+	min-height: 180px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+	box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+	transition: transform 0.2s ease;
+	overflow-wrap: break-word;
+	word-break: break-word;
+	white-space: pre-wrap;
+}
+
+.note:hover {
+	transform: translateY(-4px);
+}
+
+/* Add Note */
 
 .note.new {
 	background-color: #67d7cc;
@@ -51,61 +128,51 @@ code {
 textarea {
 	border: none;
 	resize: none;
-	background-color: #67d7cc;
+	background-color: transparent;
+	font-size: 1rem;
+	width: 100%;
+	height: 100%;
 }
 
 textarea:focus {
 	outline: none;
 }
 
-.save {
-	background-color: #e1e1e1;
-	border: none;
-	border-radius: 15px;
-	padding: 5px 10px 5px 10px;
-}
-
-.save:hover {
-	background-color: #ededed;
-	cursor: pointer;
-}
-
-.note {
-	background-color: #fef68a;
-	border-radius: 10px;
-	padding: 1rem;
-	min-height: 170px;
-	display: flex;
-	flex-direction: column;
-	justify-content: space-between;
-	white-space: pre-wrap;
-}
+/* Footer */
 
 .note-footer {
 	display: flex;
 	align-items: center;
 	justify-content: space-between;
+	margin-top: 15px;
+	font-size: 0.9rem;
 }
+
+/* Save Button */
+
+.save {
+	background-color: white;
+	border: none;
+	border-radius: 20px;
+	padding: 8px 15px;
+	font-weight: 600;
+	cursor: pointer;
+	transition: 0.3s ease;
+}
+
+.save:hover {
+	background-color: #f1f1f1;
+	transform: scale(1.05);
+}
+
+/* Delete Icon */
 
 .delete-icon {
 	cursor: pointer;
+	transition: transform 0.2s ease;
 }
 
-.search {
-	display: flex;
-	align-items: center;
-	background-color: rgb(233, 233, 233);
-	border-radius: 10px;
-	padding: 5px;
-	margin-bottom: 1.5em;
-}
-
-.search input {
-	border: none;
-	background-color: rgb(233, 233, 233);
-	width: 100%;
-}
-
-.search input:focus {
-	outline: none;
+.delete-icon:hover {
+	transform: scale(1.2);
+	color: red;
 }

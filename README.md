@@ -1,16 +1,78 @@
-# React + Vite
+# Notes App 📝
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A simple and responsive Notes App built using React.js.
 
-Currently, two official plugins are available:
+## Features 🚀
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- Add notes
+- Delete notes
+- Live search functionality
+- Dark mode toggle
+- Responsive grid layout
+- Character counter
+- Modern UI design
 
-## React Compiler
+## Tech Stack 💻
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- React.js
+- CSS3
+- Nanoid
+- React Icons
 
-## Expanding the ESLint configuration
+## Installation ⚙️
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+Clone the repository:
+
+```bash
+git clone https://github.com/aswinrajkallil/note-app.git
+```
+
+Go to project folder:
+
+```bash
+cd note-app
+```
+
+Install dependencies:
+
+```bash
+npm install
+```
+
+Run the app:
+
+```bash
+npm run dev
+```
+
+## Folder Structure 📁
+
+```bash
+src/
+ ├── components/
+ │   ├── AddNote.jsx
+ │   ├── Header.jsx
+ │   ├── Note.jsx
+ │   ├── NotesList.jsx
+ │   └── Search.jsx
+ ├── App.jsx
+ ├── index.css
+ └── main.jsx
+```
+
+
+### Notes App UI
+
+![Notes App](./public/note-app.png)
+
+## Future Improvements ✨
+
+- Local storage support
+- Edit notes feature
+- Categories/tags
+- Backend integration
+- Authentication
+
+## Author 👨‍💻
+
+Aswin

@@ -1,19 +1,28 @@
 import { useState } from "react";
 
-
-
-const AddNote = ( { onAddNote } ) => {
-const [newnote, setNewnote] = useState("");
+const AddNote = ( { handleAddNote } ) => {
+const [notetext, setnotetext] = useState("");
 
     // event handler function
     const handleChange = (event) => {
+        if (event.target.value.length <= 200) {
         // This updates the state with whatever the user typed in the input.
-        setNewnote(event.target.value);
-        console.log(event.target.value);
+        setnotetext(event.target.value);
+        }
+        else{
+            alert("Note cannot be more than 200 characters");
+        }
+        // console.log(event.target.value);
     }
 
     const handleSaveClick = () => {
-        onAddNote(newnote);
+        if (notetext.trim().length > 0) {
+        handleAddNote(notetext);
+        setnotetext("");
+        }
+        else{
+            alert("Note cannot be empty");
+        }
     }
 
     return (
@@ -23,12 +32,12 @@ const [newnote, setNewnote] = useState("");
                 cols='10' 
                 placeholder="Type to add a note..."
                 // The input value is controlled by React state.
-                value={newnote}
+                value={notetext}
                 // When the value changes, run handleChange function
                 onChange={handleChange}
             ></textarea>
             <div className="note-footer">
-                <small>200 Remaining</small>
+                <small>{200 - notetext.length} Remaining</small>
                 <button className="save" onClick={handleSaveClick}>
                     Save
                 </button>

@@ -1,18 +1,19 @@
 import AddNote from "./AddNote";
 import Note from "./Note";
 
-const NotesList = ({ notes, handleAddNote }) =>{
+const NotesList = ({ notes, handleAddNote, handleDeleteNote }) =>{
     return(
         <div className="notes-list">
             {/* mapping through the notes array and passing the props to the Note component. */}
             {notes.map((note) => 
             <Note 
             // passing props.
-                id={note.Id} 
+                id={note.id} 
                 text={note.text}
                 date={note.date}
+                onDelete={handleDeleteNote}
              />)}
-            <AddNote onAddNote={handleAddNote} />
+            <AddNote handleAddNote={handleAddNote} />
         </div>
     )
 }
